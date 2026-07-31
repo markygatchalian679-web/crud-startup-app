@@ -1,0 +1,338 @@
+/* =========================================================
+   CRUD Startup App - Stylesheet
+   Palette: Indigo primary, soft neutral background, 5 accent
+   colors reused consistently for stat cards + badges.
+   ========================================================= */
+
+:root {
+    --brand-indigo:      #3457D5;
+    --brand-indigo-dark: #1E3A9E;
+    --brand-indigo-soft: #EAF0FF;
+
+    --accent-blue:   #3457D5;
+    --accent-green:  #17A673;
+    --accent-orange: #F0993B;
+    --accent-purple: #7B5FE0;
+    --accent-red:    #E5484D;
+
+    --bg-page:    #F3F5FA;
+    --bg-card:    #FFFFFF;
+    --text-main:  #1B2130;
+    --text-muted: #6B7280;
+    --border-soft:#E9EBF2;
+
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --shadow-card: 0 2px 10px rgba(30, 41, 90, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-main {
+    flex: 1;
+    padding: 28px clamp(16px, 4vw, 48px) 48px;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+    background: #12172B;
+    padding: 12px clamp(16px, 4vw, 48px);
+}
+.app-navbar .navbar-brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: .2px;
+}
+.nav-btn {
+    color: #C7CCDD !important;
+    font-weight: 500;
+    font-size: .93rem;
+    padding: .5rem .9rem !important;
+    border-radius: 8px;
+    transition: all .15s ease;
+}
+.nav-btn:hover {
+    color: #fff !important;
+    background: rgba(255,255,255,.08);
+}
+.nav-btn.active {
+    color: #fff !important;
+    background: var(--brand-indigo);
+}
+
+/* ---------- Hero / Welcome banner ---------- */
+.hero-banner {
+    background: linear-gradient(120deg, var(--brand-indigo) 0%, #4E7DF0 100%);
+    border-radius: var(--radius-lg);
+    padding: 38px clamp(20px, 4vw, 48px);
+    color: #fff;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+.hero-banner h1 {
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin-bottom: 8px;
+}
+.hero-banner p {
+    color: #DCE6FF;
+    margin: 0;
+    font-size: .98rem;
+}
+.hero-icon {
+    font-size: 5.5rem;
+    opacity: .25;
+    position: absolute;
+    right: 34px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--border-soft);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30,41,90,.10);
+}
+.stat-card .stat-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+.stat-icon.bg-blue   { background: #E7EDFF; color: var(--accent-blue); }
+.stat-icon.bg-green  { background: #E3F7EF; color: var(--accent-green); }
+.stat-icon.bg-orange { background: #FDF0E1; color: var(--accent-orange); }
+.stat-icon.bg-purple { background: #EFEBFC; color: var(--accent-purple); }
+.stat-icon.bg-red    { background: #FCEAEA; color: var(--accent-red); }
+
+.stat-label {
+    font-size: .82rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+.stat-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.stat-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-soft);
+    padding-top: 10px;
+    margin-top: 4px;
+}
+
+/* ---------- Panel (product list card, forms, report) ---------- */
+.panel {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 26px clamp(16px, 3vw, 30px);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-soft);
+}
+.panel-title {
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+/* ---------- Table ---------- */
+.table-modern thead {
+    background: #12172B;
+    color: #fff;
+}
+.table-modern thead th {
+    border: none;
+    font-weight: 600;
+    font-size: .85rem;
+    padding: 12px 14px;
+    white-space: nowrap;
+}
+.table-modern tbody td {
+    padding: 12px 14px;
+    vertical-align: middle;
+    font-size: .92rem;
+    border-bottom: 1px solid var(--border-soft);
+}
+.table-modern tbody tr:last-child td { border-bottom: none; }
+.table-modern tbody tr:hover { background: #F8FAFF; }
+
+.badge-category {
+    background: var(--brand-indigo-soft);
+    color: var(--brand-indigo-dark);
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: .78rem;
+}
+.text-sold   { color: var(--accent-green); font-weight: 700; }
+.text-lowstock { color: var(--accent-red); font-weight: 700; }
+
+/* ---------- Buttons ---------- */
+.btn-brand {
+    background: var(--brand-indigo);
+    border-color: var(--brand-indigo);
+    color: #fff;
+    font-weight: 500;
+}
+.btn-brand:hover {
+    background: var(--brand-indigo-dark);
+    border-color: var(--brand-indigo-dark);
+    color: #fff;
+}
+.btn-soft-green {
+    background: #E3F7EF;
+    border: 1px solid #BEE8D6;
+    color: var(--accent-green);
+    font-weight: 500;
+}
+.btn-soft-green:hover { background: #d3f2e5; color: var(--accent-green); }
+
+.btn-edit {
+    background: #F0993B;
+    border-color: #F0993B;
+    color: #fff;
+}
+.btn-edit:hover { background: #D97F22; color: #fff; }
+
+.btn-delete {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #fff;
+}
+.btn-delete:hover { background: #C93338; color: #fff; }
+
+.btn-icon-sm { font-size: .82rem; padding: 5px 11px; border-radius: 8px; }
+
+/* ---------- Forms ---------- */
+.form-label { font-weight: 500; font-size: .9rem; }
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    padding: .55rem .8rem;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--brand-indigo);
+    box-shadow: 0 0 0 .2rem rgba(52,87,213,.12);
+}
+
+/* ---------- Misc ---------- */
+.app-footer {
+    color: var(--text-muted);
+    font-size: .85rem;
+}
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--text-muted);
+}
+.empty-state i { font-size: 2.6rem; color: var(--border-soft); }
+
+.summary-tile {
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    color: #fff;
+}
+.summary-tile.tone-green  { background: linear-gradient(120deg, #17A673, #1FC088); }
+.summary-tile.tone-blue   { background: linear-gradient(120deg, #3457D5, #4E7DF0); }
+.summary-tile.tone-purple { background: linear-gradient(120deg, #7B5FE0, #9A85EA); }
+.summary-tile.tone-orange { background: linear-gradient(120deg, #F0993B, #F5B267); }
+
+@media (max-width: 576px) {
+    .hero-icon { display: none; }
+}
+
+/* =========================================================
+   Print / Export-to-PDF styles
+   Triggered by window.print() -> user chooses "Save as PDF"
+   ========================================================= */
+.print-header { display: none; }
+
+@media print {
+    body { background: #fff; }
+
+    /* Hide anything not needed on paper */
+    .app-navbar, .app-footer, .btn, .no-print, .hero-banner,
+    .stat-card .stat-footer i.bi-chevron-right {
+        display: none !important;
+    }
+
+    .app-main { padding: 0; max-width: 100%; }
+
+    .panel, .stat-card, .summary-tile {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        break-inside: avoid;
+    }
+
+    .print-header {
+        display: block;
+        text-align: center;
+        margin-bottom: 22px;
+        border-bottom: 2px solid #12172B;
+        padding-bottom: 12px;
+    }
+    .print-header h2 {
+        margin: 0 0 4px;
+        font-weight: 700;
+    }
+    .print-header .print-date {
+        color: #666;
+        font-size: .85rem;
+    }
+
+    .table-modern thead {
+        background: #eee !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .summary-tile {
+        color: #000 !important;
+        background: #f5f5f5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    a[href]:after { content: none !important; }
+}
