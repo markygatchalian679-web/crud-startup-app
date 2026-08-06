@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= isset($pageTitle) ? h($pageTitle) . ' | CRUD App' : 'CRUD App' ?></title>
+    <title><?= isset($pageTitle) ? h($pageTitle) . ' | TY Computer & Laptop Shop' : 'TY Computer & Laptop Shop' ?></title>
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -19,3 +19,5 @@
 <?php include 'includes/navbar.php'; ?>
 
 <main class="app-main">
+    <div class="container-fluid">
+        <div class="content-shell mx-auto">

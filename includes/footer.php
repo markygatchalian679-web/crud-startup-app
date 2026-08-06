@@ -1,5 +1,8 @@
+        </div>
+    </div>
+
     <footer class="app-footer text-center py-3">
-        <small>&copy; <?= date('Y') ?> CRUD Startup App &mdash; Built with PHP, MySQL &amp; Bootstrap</small>
+        <small>&copy; <?= date('Y') ?> TY Computer &amp; Laptop Shop &mdash; Inventory &amp; Sales Management System</small>
     </footer>
 </main>
 

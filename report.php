@@ -1,5 +1,8 @@
 <?php
 require_once 'config/database.php';
+require_once 'includes/auth.php';
+requireLogin();
+
 $pageTitle = 'Report';
 
 // ---- Summary figures ----
@@ -40,12 +43,15 @@ $restockHistory = $pdo->query(
 include 'includes/header.php';
 ?>
 
-<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
     <div class="d-flex align-items-center gap-2">
-        <a href="index.php" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
-        <h2 class="panel-title mb-0"><i class="bi bi-bar-chart-fill me-1"></i>Sales &amp; Inventory Report</h2>
+        <a href="index.php" class="btn btn-outline-secondary btn-sm rounded-pill"><i class="bi bi-arrow-left"></i></a>
+        <div>
+            <h2 class="panel-title mb-0"><i class="bi bi-bar-chart-fill me-1"></i>Sales &amp; Inventory Report</h2>
+            <p class="text-muted small mb-0">Review sales performance and stock movement at a glance.</p>
+        </div>
     </div>
-    <button type="button" class="btn btn-brand" onclick="window.print()">
+    <button type="button" class="btn btn-brand px-4" onclick="window.print()">
         <i class="bi bi-printer-fill me-1"></i>Print / Export PDF
     </button>
 </div>

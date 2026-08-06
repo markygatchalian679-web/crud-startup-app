@@ -1,5 +1,8 @@
 <?php
 require_once 'config/database.php';
+require_once 'includes/auth.php';
+requireLogin();
+
 $pageTitle = 'Dashboard';
 
 // ---- Fetch stats ----
@@ -9,17 +12,46 @@ $totalSold     = (int) $pdo->query("SELECT COALESCE(SUM(sold),0) FROM products")
 $inventoryValue = (float) $pdo->query("SELECT COALESCE(SUM(stock * price),0) FROM products")->fetchColumn();
 $lowStockCount = (int) $pdo->query("SELECT COUNT(*) FROM products WHERE stock <= low_stock_threshold")->fetchColumn();
 
-// ---- Fetch products for the list ----
-$products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll();
+// ---- Fetch products for the list (with optional brand filter) ----
+$selectedBrand = $_GET['brand'] ?? '';
+if (!empty($selectedBrand)) {
+    $stmt = $pdo->prepare("SELECT * FROM products WHERE category = :brand ORDER BY id DESC");
+    $stmt->execute([':brand' => $selectedBrand]);
+    $products = $stmt->fetchAll();
+} else {
+    $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")->fetchAll();
+}
 
 include 'includes/header.php';
 ?>
 
 <!-- Welcome banner -->
 <div class="hero-banner">
-    <i class="bi bi-clipboard2-check-fill hero-icon"></i>
-    <h1>Welcome to the CRUD Startup App</h1>
-    <p>Manage products, track inventory, and generate simple reports using PHP, MySQL, Bootstrap, and XAMPP.</p>
+    <i class="bi bi-laptop hero-icon"></i>
+    <h1>Welcome to TY Computer &amp; Laptop Shop</h1>
+    <p>Manage computer inventory, laptop stock, track sales, and generate reports.</p>
+</div>
+
+<!-- Computer & Laptop Brands Showcase -->
+<div class="no-print mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-cpu me-2 text-primary"></i>Browse by Computer &amp; Laptop Brand</h5>
+        <?php if (!empty($selectedBrand)): ?>
+            <a href="index.php" class="btn btn-sm btn-outline-secondary rounded-pill"><i class="bi bi-x-circle me-1"></i>Show All Brands</a>
+        <?php endif; ?>
+    </div>
+    <div class="brand-grid">
+        <a href="index.php" class="brand-card all">ALL BRANDS</a>
+        <a href="index.php?brand=ASUS" class="brand-card asus">ASUS</a>
+        <a href="index.php?brand=Acer" class="brand-card acer">acer</a>
+        <a href="index.php?brand=Lenovo" class="brand-card lenovo">Lenovo</a>
+        <a href="index.php?brand=Toshiba" class="brand-card toshiba">TOSHIBA</a>
+        <a href="index.php?brand=Apple" class="brand-card apple"><i class="bi bi-apple me-1"></i> Apple</a>
+        <a href="index.php?brand=Sony" class="brand-card sony">SONY</a>
+        <a href="index.php?brand=Samsung" class="brand-card samsung">SAMSUNG</a>
+        <a href="index.php?brand=Dell" class="brand-card dell">DELL</a>
+        <a href="index.php?brand=HP" class="brand-card hp">hp</a>
+    </div>
 </div>
 
 <!-- Only visible when printing / exporting to PDF -->
@@ -112,7 +144,7 @@ include 'includes/header.php';
 <div class="panel">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
         <h2 class="panel-title">Product List</h2>
-        <div class="d-flex flex-wrap gap-2">
+            <div class="d-flex flex-wrap gap-2">
             <input type="text" id="searchProducts" class="form-control no-print" placeholder="Search products..." style="min-width:220px;">
             <a href="add_product.php" class="btn btn-brand"><i class="bi bi-plus-lg me-1"></i>Add</a>
             <a href="sell_product.php" class="btn btn-soft-green"><i class="bi bi-cart-fill me-1"></i>Sell Product</a>
